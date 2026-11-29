@@ -1,0 +1,8 @@
+# 비밀 정보는 절대 저장소에 넣지 않는다 (Supabase Secrets에만)
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+node_modules/
+.DS_Store
+*.log
