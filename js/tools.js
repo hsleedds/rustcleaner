@@ -158,7 +158,7 @@ textarea.rec-in{min-height:80px;resize:vertical}
   .rec-cols > .rec-card{break-inside:avoid}
 }
 /* 시트(아래에서 올라오는 창) */
-.rec-sheet{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;font-family:var(--font);color:var(--text);font-size:16px}
+.rec-sheet{position:fixed;inset:0;z-index:1000;background:rgba(28,28,28,.30);display:flex;align-items:flex-end;justify-content:center;font-family:var(--font);color:var(--text);font-size:16px}
 .rec-sheet .pane{background:var(--panel);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .rec-sheet .bar{display:flex;gap:8px;justify-content:space-between;position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--panel);padding:12px 0 4px;margin-top:12px;border-top:1px solid var(--line)}
 .rec-sheet.center{align-items:center}

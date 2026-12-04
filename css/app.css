@@ -126,7 +126,7 @@ h2{font-size:18px;margin:6px 0 10px}
 .coachnote{background:#1d2633;border:1px solid #2f4466;border-radius:12px;padding:10px 12px}
 
 /* 시트 */
-.sheet-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:150;display:flex;align-items:flex-end;justify-content:center}
+.sheet-back{position:fixed;inset:0;background:rgba(28,28,28,.30);z-index:150;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--panel);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + var(--safe-b));width:100%;max-width:640px;display:grid;gap:10px;max-height:88vh;overflow:auto}
 .sheet h3{margin:0 0 4px;font-size:17px}
 .list-pick{display:grid;gap:8px;max-height:56vh;overflow:auto}
