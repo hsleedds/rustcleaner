@@ -581,6 +581,8 @@ async function renderSettings() {
     <div class="card stack"><b>소리</b><span class="dim small">${IOS ? '아이폰은 진동이 안 돼서 소리와 화면 색으로 알려 줘요. 무음 스위치를 꺼 주세요.' : '소리·화면 색에 진동도 함께 쓸 수 있어요.'}</span>
       <button id="testSnd">소리 시험</button></div>
     <div class="card dim small">러스트 클리너는 운동 습관을 돕는 웰니스 앱이에요. ${SAFETY}.</div>
+    <div class="card stack"><b>문제 기록</b><span class="dim small">앱에서 생긴 오류를 이 폰 안에만 남겨요(서버로 보내지 않아요). 문제가 있으면 복사해서 보내 주세요.</span>
+      <span id="errCount" class="small"></span><div class="row"><button class="grow" id="errCopy">복사하기</button><button class="grow danger" id="errClear">지우기</button></div></div>
     <div class="card stack"><b>관리자</b><button id="adminOff" class="danger">관리자 모드 끄기</button></div>
     <button class="ghost dim" id="ver" style="border:0">버전 ${VERSION}</button>
   </div>`;
@@ -588,8 +590,26 @@ async function renderSettings() {
   bindChips(view, (n, val) => { pref('plan', val); toast('미리 보기 요금제: ' + ({ free: '무료', plus: '플러스', coach: '코치' }[val])); });
   $('#persist').onclick = async () => { const ok = await store.askPersist(); toast(ok ? '오래 보관이 켜졌어요' : IOS ? '홈 화면에 추가하면 더 오래 보관돼요' : '브라우저가 허락하지 않았어요'); renderSettings(); };
   $('#testSnd').onclick = async () => { await unlockAudio(); cue('down'); cue('hold', 0.5); cue('up', 0.9); flash('#d0642a'); vibrate([60, 40, 60]); };
+  const errs = () => { try { return JSON.parse(localStorage.getItem('rc.errlog') || '[]'); } catch (e) { return []; } };
+  $('#errCount').textContent = errs().length ? `최근 문제 ${errs().length}건 · 마지막 ${errs()[0].t.slice(0, 16).replace('T', ' ')}` : '기록된 문제가 없어요';
+  $('#errCopy').onclick = async () => {
+    const txt = `러스트 클리너 ${VERSION} 문제 기록\n` + errs().map(e => `[${e.t}] ${e.kind} @${e.at}\n${e.msg}\n${e.stack}\n${e.ua}`).join('\n---\n');
+    try { await navigator.clipboard.writeText(txt); toast('복사했어요'); } catch (e) { sheet(`<h3>문제 기록</h3><textarea readonly style="min-height:240px">${esc(txt)}</textarea><button data-x>닫기</button>`, (el, close) => el.querySelector('[data-x]').onclick = close); }
+  };
+  $('#errClear').onclick = () => { pref('errlog', null); renderSettings(); };
   $('#adminOff').onclick = async () => { if (await confirmSheet('관리자 모드를 끌까요? 「곧 만나요」 화면만 보여요.', '끄기', true)) { pref('admin', null); location.hash = '#/'; location.reload(); } };
 }
+
+// ───────── 문제 기록 (폰 안에만 저장, 서버로 안 보냄) ─────────
+function logProblem(kind, msg, stack) {
+  try {
+    const list = JSON.parse(localStorage.getItem('rc.errlog') || '[]');
+    list.unshift({ t: new Date().toISOString(), kind, msg: String(msg || '').slice(0, 300), stack: String(stack || '').slice(0, 800), at: location.hash, ua: navigator.userAgent.slice(0, 120) });
+    localStorage.setItem('rc.errlog', JSON.stringify(list.slice(0, 20)));
+  } catch (e) {}
+}
+window.addEventListener('error', e => logProblem('오류', e.message, e.error && e.error.stack));
+window.addEventListener('unhandledrejection', e => logProblem('처리 안 된 오류', e.reason && (e.reason.message || e.reason), e.reason && e.reason.stack));
 
 // ───────── 시작 ─────────
 async function boot() {
