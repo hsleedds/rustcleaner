@@ -122,7 +122,7 @@ const CSS = `
 .tq-info{font-size:15px;line-height:1.5;color:var(--text,#f3eee8);background:var(--panel2,#2a2a2a);border-left:4px solid var(--rest,#4f8fe8);border-radius:8px;padding:8px 10px}
 .tq-sum{font-size:15px;color:var(--dim,#a8a19a)}
 .tq-gowrap{grid-area:go;position:sticky;bottom:calc(var(--tabbar-h,72px) + env(safe-area-inset-bottom,0px) + 8px);z-index:5}
-.tq-go{width:100%;min-height:64px;border:0;border-radius:16px;font:inherit;font-size:22px;font-weight:900;background:var(--go,#4cc38a);color:#0c1f15;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tq-go{width:100%;min-height:64px;border:0;border-radius:16px;font:inherit;font-size:22px;font-weight:900;background:var(--go,#4cc38a);color:#0c1f15}
 .tq-go.stop{background:var(--bad,#ef6f5e);color:#fff}
 .tq-go:disabled{opacity:.45}
 .tq-status{min-height:20px;font-size:15px;color:var(--last,#f0a030);text-align:center;margin-top:6px}

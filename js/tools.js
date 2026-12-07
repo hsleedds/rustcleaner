@@ -136,7 +136,7 @@ textarea.rec-in{min-height:80px;resize:vertical}
 .rec-bar .plate{flex:none;width:16px;margin-right:2px;border-radius:3px;border:1px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--bg);writing-mode:vertical-rl;font-weight:700}
 .rec-bar .end{height:16px;width:24px;background:var(--line);flex:none;border-radius:0 3px 3px 0}
 .rec-fab-wrap{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;pointer-events:none;margin-top:12px;z-index:2}
-.rec-fab{pointer-events:auto;min-height:52px;padding:0 22px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.rec-fab{pointer-events:auto;min-height:52px;padding:0 22px;border-radius:26px}
 .rec-back{margin-bottom:8px}
 .rec-wphoto canvas{display:block;width:100%;height:auto;border-radius:var(--r);touch-action:manipulation;cursor:crosshair}
 .rec-pick{border-color:var(--accent)}
@@ -431,7 +431,7 @@ export function mountRecords(root, { plan = 'free' } = {}) {
         const rec = { id: newId(), name: k.name.trim(), value: v, unit: k.unit, better: k.unit === '초' ? k.better : 'high', date: k.date };
         const same = prs.filter(p => p.name === rec.name && p.unit === rec.unit);
         const top = same.length ? same.reduce((a2, b2) => isBetter(b2.value, a2.value, rec.better) ? b2 : a2) : null;
-        prCheer = !top ? `첫 기록이에요! ${rec.name} ${fmtPR(rec)}` : isBetter(rec.value, top.value, rec.better) ? '새 최고 기록이에요! 🎉' : '';
+        prCheer = !top ? `첫 기록이에요! ${rec.name} ${fmtPR(rec)}` : isBetter(rec.value, top.value, rec.better) ? '새 최고 기록이에요!' : '';
         await setKV('prs', [...prs, rec]);
         if (wide()) sel.pr = rec.name; // 좁은 화면은 축하 띠가 보이게 목록에 머묾
         prPrefill = { name: '', value: '', unit: rec.unit, better: rec.better, date: today() };

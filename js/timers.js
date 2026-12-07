@@ -377,12 +377,12 @@ const CSS = `
 .tm-bot .tm-rb{min-height:58px;font-size:18px}
 .tm-run .tm-note{color:inherit;opacity:.8}
 .tm-run.paused .tm-time{opacity:.45}
-.tm-cam{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 120px);width:min(32vw,170px);border-radius:12px;overflow:hidden;background:#000;color:#fff;z-index:3;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.tm-cam{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 120px);width:min(32vw,170px);border-radius:12px;overflow:hidden;background:#000;color:#fff;z-index:3}
 .tm-cam video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#111}
 .tm-cam.mirror video{transform:scaleX(-1)}
 .tm-camtx{font-size:14px;padding:4px 6px;line-height:1.3}
 .tm-camn{font-size:22px;font-weight:900;padding:0 6px 6px;font-variant-numeric:tabular-nums}
-.tm-sheet{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:5;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;max-width:520px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.tm-sheet{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:5;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;max-width:520px;margin:0 auto}
 .tm-sheet[hidden],.tm-cam[hidden]{display:none!important}
 .tm-sheet h3{margin:0;font-size:19px}
 .tm-res{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;max-width:560px;width:100%;margin:0 auto}
