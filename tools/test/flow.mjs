@@ -1,0 +1,30 @@
+import pw from '/opt/npm-tools/node_modules/playwright/index.js'; const { chromium } = pw;
+import fs from 'node:fs'; import path from 'node:path';
+const ROOT = '/home/claude/app', OUT = '/home/claude/scratch/flow/out'; fs.mkdirSync(OUT, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+const errs = [];
+for (const [name, w, h] of [['iphone', 393, 852], ['fold_open', 884, 1104]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h } });
+  await ctx.route('http://rc.test/**', r => { const p = new URL(r.request().url()).pathname; const f = path.join(ROOT, p);
+    if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', e => errs.push(name + ': ' + e.message)); pg.on('console', m => m.type() === 'error' && errs.push(name + ' c: ' + m.text()));
+  await pg.goto('http://rc.test/index.html#/'); await pg.waitForTimeout(400);
+  for (let i = 0; i < 5; i++) await pg.click('#ver');
+  await pg.click('#startBtn');
+  await pg.evaluate(() => location.hash = '#/import'); await pg.waitForTimeout(500);
+  await pg.screenshot({ path: `${OUT}/${name}-import.png` }); pg.once('filechooser', fc => fc.setFiles('/home/claude/scratch/flow/squat.mp4')); await pg.click('#pick');
+  await pg.waitForTimeout(800); await pg.waitForFunction(() => document.querySelector('#prog')?.hidden && (document.querySelector('.replist') || document.querySelector('#notes')?.textContent), null, { timeout: 120000 }).catch(e => errs.push(name + ' 분석 시간 초과'));
+  await pg.waitForTimeout(500);
+  await pg.screenshot({ path: `${OUT}/${name}-result.png`, fullPage: true });
+  console.log(name, (await pg.textContent('#sum')).replace(/\s+/g, ' ').slice(0, 200));
+  await pg.click('#aPose'); await pg.waitForTimeout(1200);
+  await pg.screenshot({ path: `${OUT}/${name}-pose.png`, fullPage: true });
+  await pg.evaluate(() => location.hash = '#/timer'); await pg.waitForTimeout(800);
+  await pg.click('text=20·10 인터벌'); await pg.waitForTimeout(500);
+  await pg.click('text=시작'); await pg.waitForTimeout(2500);
+  await pg.screenshot({ path: `${OUT}/${name}-timer-run.png` });
+  await ctx.close();
+}
+await b.close(); console.log(errs.length ? errs.join('\n') : '오류 없음');
